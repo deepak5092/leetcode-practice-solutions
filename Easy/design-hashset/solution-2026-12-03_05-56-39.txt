@@ -1,0 +1,52 @@
+#include <vector>
+#include <list>
+#include <algorithm>
+
+class MyHashSet {
+private:
+    std::vector<std::list<int>> buckets;
+
+public:
+    MyHashSet() {
+        buckets.resize(1001);
+    }
+
+    int getBucket(int key) {
+        return (key/1000);
+    }
+    
+    void add(int key) {
+        int bucket = getBucket(key);
+        if (!contains(key)) {
+            buckets[bucket].push_back(key);
+        }
+        return;
+    }
+    
+    void remove(int key) {
+        if (contains(key)) {
+            int bucket = getBucket(key);
+            buckets[bucket].remove(key);
+        }
+        return;
+    }
+    
+    bool contains(int key) {
+        int bucket = getBucket(key);
+        std::list<int>& nums = buckets[bucket];
+        for (int num : nums) {
+            if (num == key) {
+                return true;
+            }
+        }
+        return false;
+    }
+};
+
+/**
+ * Your MyHashSet object will be instantiated and called as such:
+ * MyHashSet* obj = new MyHashSet();
+ * obj->add(key);
+ * obj->remove(key);
+ * bool param_3 = obj->contains(key);
+ */
